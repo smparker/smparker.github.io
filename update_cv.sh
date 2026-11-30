@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 cd latex_cv
   ./texify smp_cv

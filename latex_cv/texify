@@ -8,10 +8,13 @@ else
 fi
 
 printf "%-80s\r" "Building CV: generating"
-./make_tex_cv.py -p -s -t cv --cwru > $name.tex
+if ! ./make_tex_cv.py -p -s -t cv --cwru > $name.tex; then
+  printf "%-80s\n" "Building CV: generating $name.tex failed" >&2
+  exit 1
+fi
 
 for pass in "first" "second"; do
-  printf "%-80s\r" "Building ${x}: $pass pass"
+  printf "%-80s\r" "Building ${name}: $pass pass"
   xelatex -interaction=nonstopmode $name.tex | grep "Error"
 done
 
